@@ -47,7 +47,6 @@ model User {
   emailVerified Boolean  @default(false) @map("email_verified")
   createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
-
   patientProfile PatientProfile?
   appointments   Appointment[]
   notifications  Notification[]
@@ -86,7 +85,6 @@ model Doctor {
   isActive    Boolean  @default(true) @map("is_active")
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
-
   doctorServices     DoctorService[]
   schedules          DoctorSchedule[]
   scheduleExceptions ScheduleException[]
@@ -104,7 +102,6 @@ model Service {
   isActive        Boolean  @default(true) @map("is_active")
   createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
-
   doctorServices DoctorService[]
   appointments   Appointment[]
 
@@ -115,7 +112,6 @@ model DoctorService {
   doctorId  String   @map("doctor_id") @db.Uuid
   serviceId String   @map("service_id") @db.Uuid
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-
   doctor  Doctor  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
   service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
 
@@ -133,7 +129,6 @@ model DoctorSchedule {
   isActive    Boolean  @default(true) @map("is_active")
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
-
   doctor Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@index([doctorId, dayOfWeek])
@@ -149,7 +144,6 @@ model ScheduleException {
   endTime   String?       @map("end_time") @db.VarChar(5)
   reason    String?       @db.VarChar(255)
   createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
-
   doctor Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@index([doctorId, date])
@@ -172,11 +166,9 @@ model Appointment {
   cancelledAt        DateTime?         @map("cancelled_at") @db.Timestamptz(3)
   createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt          DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
-
   patient User    @relation(fields: [patientId], references: [id], onDelete: Restrict)
   doctor  Doctor  @relation(fields: [doctorId], references: [id], onDelete: Restrict)
   service Service @relation(fields: [serviceId], references: [id], onDelete: Restrict)
-
   notifications Notification[]
 
   @@index([patientId, startAt])
@@ -196,7 +188,6 @@ model Notification {
   sentAt        DateTime?        @map("sent_at") @db.Timestamptz(3)
   readAt        DateTime?        @map("read_at") @db.Timestamptz(3)
   createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
-
   user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
 
@@ -212,7 +203,6 @@ model DeviceToken {
   isActive  Boolean  @default(true) @map("is_active")
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
-
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
@@ -226,7 +216,6 @@ model RefreshToken {
   expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
   revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, expiresAt])
@@ -243,7 +232,6 @@ model AuditLog {
   ipAddress String?  @map("ip_address") @db.VarChar(45)
   userAgent String?  @map("user_agent") @db.VarChar(500)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   @@index([userId, createdAt])
