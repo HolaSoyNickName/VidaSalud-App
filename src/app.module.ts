@@ -4,6 +4,8 @@ import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { PatientsModule } from './patients/patients.module';
 import { envValidationSchema } from './config/env.validation';
+import { DoctorsModule } from './doctors/doctors.module';
+import { ServicesModule } from './services/services.module';
 
 @Module({
   imports: [
@@ -14,6 +16,8 @@ import { envValidationSchema } from './config/env.validation';
     PrismaModule,
     AuthModule,
     PatientsModule,
+    DoctorsModule,
+    ServicesModule,
   ],
   controllers: [],
   providers: [],
